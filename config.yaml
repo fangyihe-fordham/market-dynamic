@@ -10,8 +10,8 @@ second_window_s: [-300, 300] # 秒级表
 controls:
   k: 5
   max_lookback_bdays: 30
-  trading_day_rule: market   # Gate 2 决定（Open issue #17）：ES 与 ZN 都满 12–16 ET 才算交易日；spec | market | market_any
-  control_symbol_mode:       # Gate 2 决定（#15、#16）；未列出的 role 用 same_symbol（specs §4.4 条件 2）
+  trading_day_rule: market   # ES 与 ZN 都满 12–16 ET 才算交易日；spec | market | market_any
+  control_symbol_mode:       # 未列出的 role 用 same_symbol（specs §4.4 条件 2）
     ES: roll_free            # 控制日用当天 .v.0 合约（可与事件日不同）
     NQ: roll_free
     SR3_0: pinned_contract   # 控制日下载事件日 pin 的同一合约，不要求它在当天仍是同一序号
@@ -34,7 +34,7 @@ roles:                       # role → continuous symbol；pin 规则见 specs 
   ZB:   ZB.v.0
   ES:   ES.v.0
   NQ:   NQ.v.0
-sr3_roles:                   # Gate 2 决定（#16）：不用 SR3.c.N，改为参考期起始日 ≥ 当天的前 4 个季月合约
+sr3_roles:                   # 不用 SR3.c.N，改为参考期起始日 ≥ 当天的前 4 个季月合约
   rule: quarterly_ref_not_started
   roles: [SR3_0, SR3_1, SR3_2, SR3_3]   # roles 里的 SR3.c.N 只给 calendar 取 ohlcv（诊断用）
 optional_roles:              # 核心跑通、用户确认后再加

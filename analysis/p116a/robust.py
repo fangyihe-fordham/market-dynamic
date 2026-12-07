@@ -1,4 +1,4 @@
-"""ANALYSIS_PLAN Phase 5: robustness of the pre-specified RQ1 / RQ2 results (5.1-5.6).
+"""Robustness of the pre-specified RQ1 / RQ2 results.
 
     python -m p116a.robust --config analysis.yaml [--force]
 
@@ -6,13 +6,13 @@ RQ1 tests T1 (withdrawal), T2 (early, level), T3 (recovery half-life) are recomp
 for every role, both control sets, under each setting (one change at a time vs `main`):
   main         K = 5, log difference, baseline [-60, -31], treasury [-65, -55] NaN (incl), treasury +50 cut
   K3           only control_rank <= 3 (excl then drops auction days among them; K rule 3 / 2 unchanged)  5.1
-  raw_diff     raw difference instead of log difference (ZQ0/ZQ1 stay log, §0.2 rule 3)                  5.1
+  raw_diff     raw difference instead of log difference (ZQ0/ZQ1 stay log, panel rule 3)                 5.1
   base_90_61   baseline window [-90, -61] (normalisation and the T1 reference window)                       5.1
   drop_nt      drop (event, role) with a non-trading minute on the event day or any of its control days  5.2
   drop_lat     drop minutes whose lat_p99_us exceeds the role's control-day 99th percentile (all days)    5.2
   treas_no_auction_nan  incl without the treasury [-65, -55] NaN rule (treasuries only)                    5.3
   treas_no_cut treasury depth after +50 kept (from data/features, treasuries only; affects T3)              5.3
-  same_contract ES/NQ: only events whose 5 control days trade the event-day contract (#25)                 5.4
+  same_contract ES/NQ: only events whose 5 control days trade the event-day contract                       5.4
 Units: log versions in log points (x100); raw_diff T1 in percentage points of the baseline, T2 in contracts.
 RQ2 (ES, raw signal, [13:40, 14:00)): trade OFI and add/cancel OFI vs pc1_post and ES [0, +10] return under
 main / drop_nt / drop_lat; plus y = pc1 and mp1.
@@ -399,7 +399,7 @@ APPX_EVENTS = ["FOMC_20170614", "FOMC_20220615"]
 def fig_appendix(ctx: Ctx):
     f = load_table(ctx.cfg, "mbp_minute", columns=["event_id", "role", "day_type", "date", "min_rel", LEVEL])
     f = f[f.event_id.isin(APPX_EVENTS) & (f.day_type == "event")]
-    f = f[~(f.role.isin(TREASURIES) & (f.min_rel > ctx.w["treasury_depth_max"]))]  # same +50 cut (#27)
+    f = f[~(f.role.isin(TREASURIES) & (f.min_rel > ctx.w["treasury_depth_max"]))]  # same +50 cut
     f = rebase(f.assign(control_rank=0), LEVEL, ctx.w["baseline"])
     main = rebase(ctx.p, LEVEL, ctx.w["baseline"])
     roles = ["SR3_1", "ZQ0", "ZN", "ES"]

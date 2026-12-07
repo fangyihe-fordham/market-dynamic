@@ -1,4 +1,4 @@
-"""ANALYSIS_PLAN Phase 3: statistics used by the RQ1 tables, on synthetic data."""
+"""Statistics used by the RQ1 tables, on synthetic data."""
 import numpy as np
 import pandas as pd
 import pytest

@@ -1,4 +1,4 @@
-"""Phase 6 "auction confound" section (Gate A, #40): 13:00 Treasury auction days among the control days.
+"""Auction confound: 13:00 Treasury auction days among the control days.
 
     python -m p116a.confound --config analysis.yaml [--force]
 
@@ -7,7 +7,7 @@ Note/Bond auction and control days without one (mean over events of the per-even
 Table incl_excl_diff: every pre-specified RQ1 test (T1, T2, T3; main setting from robust_long), incl vs excl side by
 side, their difference, and agreement:
   agree (both significant, same sign) / agree (neither significant) / disagree -> report both, excl is the cleaner
-  comparison (Gate A).
+  comparison.
 """
 from __future__ import annotations
 

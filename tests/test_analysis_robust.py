@@ -1,4 +1,4 @@
-"""ANALYSIS_PLAN Phase 5: robustness helpers on synthetic panels."""
+"""Robustness helpers on synthetic panels."""
 import numpy as np
 import pandas as pd
 import pytest

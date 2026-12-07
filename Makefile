@@ -1,4 +1,4 @@
-# ANALYSIS_PLAN.md: `make analysis` rebuilds every analysis table and figure from data/features/.
+# `make analysis` rebuilds every analysis table and figure from data/features/.
 # Each module skips itself when its inputs, parameters and code are unchanged; FORCE=1 rebuilds all.
 PY ?= .venv/bin/python
 CFG ?= analysis.yaml

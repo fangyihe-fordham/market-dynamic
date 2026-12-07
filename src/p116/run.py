@@ -62,7 +62,7 @@ class Runner:
 
     # ------------------------------------------------------------ main loop
     def run(self, jobs: pd.DataFrame, retry_skipped: bool = False, reverse: bool = False) -> dict:
-        """retry_skipped: give units already marked error/skip two fresh attempts (PLAN 4.6).
+        """retry_skipped: give units already marked error/skip two fresh attempts.
         reverse: newest date first (user 2026-11-12: run 2026 backward)."""
         stats = {"done": 0, "empty": 0, "error": 0, "skip": 0, "already": 0}
         t_start = time.time()
@@ -97,7 +97,7 @@ class Runner:
 
     def split_symbols(self, req: dict, limit: float) -> list[tuple[list[str], int]]:
         """First-fit-decreasing groups of symbols with billable size <= limit each
-        (PLAN Open issue #20: specs §7 says split a unit whose estimate > scratch_cap/2).
+        (specs §7: split a unit whose estimate > scratch_cap/2).
         A single symbol above the limit gets its own group."""
         sizes = {s: self.cl.metadata.get_billable_size(**{**req, "symbols": [s]}) for s in req["symbols"]}
         bins: list[list] = []

@@ -1,4 +1,4 @@
-"""ANALYSIS_PLAN Phase 4: RQ2 pre-announcement order flow (4.1-4.10).
+"""RQ2: pre-announcement order flow.
 
     python -m p116a.rq2 --config analysis.yaml [--force]
 
@@ -8,10 +8,10 @@ Three signal families, side by side (user 2026-11-18):
   imb / lr  book imbalance over [-10, -1]: book_imb_L5_tw and ln(bid_depth_L5 / ask_depth_L5)       (4.10a)
 Windows (min_rel): OFI main [-20, -1] = [13:40, 14:00); placebos [-60, -41], [-40, -21] (4.5); book windows are
 the last 10 minutes of each: [-10, -1], [-50, -41], [-30, -21]. Placebo "ctrl_<set>" = the same main-window
-signal averaged over that event's control days (incl: all, K >= 3; excl: non-auction days, K >= 2, §0.5).
+signal averaged over that event's control days (incl: all, K >= 3; excl: non-auction days, K >= 2).
 Versions: raw = event-day value (identical for both control sets); abn_<set> = event day minus control mean
 (book: from abn_minute, i.e. abn_book_imb_L5_tw and abnl_bid - abnl_ask depth).
-Outcomes: pc1_post (main, Gate B), pc1, mp1; ret10 = log mid change min_rel -1 -> 9 in bp, own contract and ES.
+Outcomes: pc1_post (main), pc1, mp1; ret10 = log mid change min_rel -1 -> 9 in bp, own contract and ES.
 Expected sign: OFI > 0 (buying / bid build) -> dovish -> pc1_post < 0 and price up (ret > 0).
 Per row: OLS + HC1 (t p-value), permutation p (shuffle y, 5000), correlation with event-bootstrap CI, sign 2x2
 + Fisher exact (pairs with a zero dropped) (4.2-4.5).

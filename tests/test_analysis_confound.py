@@ -1,4 +1,4 @@
-"""Phase 6 auction-confound helpers."""
+"""Auction-confound helpers."""
 from p116a.confound import agreement
 
 

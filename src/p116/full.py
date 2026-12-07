@@ -2,7 +2,7 @@
 
     python -m p116.full --config config.yaml --years 2017-2018 [--roles ES,NQ] [--reverse]
 
-Refuses to run unless PLAN.md Gate 3 has been ticked by a human.
+Refuses to run unless the Gate 3 checkbox has been ticked by a human.
 """
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ def main() -> None:
     ap = base_parser(__doc__)
     ap.add_argument("--years", default=None, help="e.g. 2017-2018 or 2021")
     ap.add_argument("--roles", default=None, help="comma separated roles")
-    ap.add_argument("--retry-skipped", action="store_true", help="retry units marked error/skip (PLAN 4.6)")
+    ap.add_argument("--retry-skipped", action="store_true", help="retry units marked error/skip")
     ap.add_argument("--reverse", action="store_true", help="newest date first")
     args = ap.parse_args()
     cfg = load_config(args.config)

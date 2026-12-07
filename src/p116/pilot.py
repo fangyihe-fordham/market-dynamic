@@ -14,7 +14,7 @@ from .run import Runner, append_run_log
 
 def main() -> None:
     ap = base_parser(__doc__)
-    ap.add_argument("--retry-skipped", action="store_true", help="retry units marked error/skip (PLAN 4.6)")
+    ap.add_argument("--retry-skipped", action="store_true", help="retry units marked error/skip")
     args = ap.parse_args()
     cfg = load_config(args.config)
     jobs = pd.read_parquet(meta(cfg, "jobs.parquet"))

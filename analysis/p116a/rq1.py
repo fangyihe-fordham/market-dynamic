@@ -1,12 +1,12 @@
-"""ANALYSIS_PLAN Phase 3: RQ1 liquidity withdrawal around the 14:00 FOMC statement.
+"""RQ1: liquidity withdrawal around the 14:00 FOMC statement.
 
     python -m p116a.rq1 --config analysis.yaml [--force]
 
-Every main figure / table is computed for both control sets (§0.5, #40): incl (solid) and excl (dashed).
+Every main figure / table is computed for both control sets: incl (solid) and excl (dashed).
 Events: main sample only (34; ZQ 29 incl / 20 excl; others 25 excl). 2017-06-14 drawn as a grey line
 (incl) on the main figure, never in means or tests.
 
-Pre-specified tests (§0.3), per role and control set, point estimate = mean over events, 95% CI =
+Pre-specified tests, per role and control set, point estimate = mean over events, 95% CI =
 event bootstrap (2000 draws):
   T1 withdraw  mean abnl(L1 depth, baseline-normalised) over [-10, -1] minus over [-60, -31]
   T2 early     mean abnl(L1 depth level) over [-30, -11]
@@ -645,7 +645,7 @@ def main() -> None:
         grid_fig(ctx, MBO_PANELS, "rq1_mbo_forms", "How liquidity is withdrawn (MBO): event day minus controls")
         write_table(cfg, mbo_table(ctx), "rq1_mbo_forms", floatfmt=".2f")
         grid_fig(ctx, [("abnl_act_ratio", 100, "(add+cancel+modify) / MBP-10 updates\n(log points)")],
-                 "rq1_act_ratio", "Activity outside the top 10 levels (proxy, #29): descriptive only", roles=ctx.roles)
+                 "rq1_act_ratio", "Activity outside the top 10 levels (proxy): descriptive only", roles=ctx.roles)
         write_table(cfg, lambda_part(ctx), "rq1_lambda_windows", floatfmt=".4f")
         grid_fig(ctx, [("abnl_mtt", 100, "Messages per trade\n(log points)"), ("abnl_rv_1s", 100, "Realised var 1 s\n(log points)"),
                        ("abnl_volume", 100, "Volume (log points)")], "rq1_mtt_vol",

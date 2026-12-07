@@ -1,4 +1,4 @@
-"""ANALYSIS_PLAN 1.8: Treasury auction calendar (best effort, public FiscalData API, not Databento).
+"""Treasury auction calendar (best effort, public FiscalData API, not Databento).
 
     python -m p116a.auctions --config analysis.yaml [--refresh] [--force]
 
@@ -6,7 +6,7 @@ Source: https://api.fiscaldata.treasury.gov  (Treasury Securities Auctions Data,
 The raw download is cached in data/input/treasury_auctions.csv; later runs read the cache only
 (reproducible offline). --refresh re-downloads.
 
-A day is an "auction day" for #23 when a Note or Bond auction (incl. TIPS) closes at 01:00 PM ET.
+A day is an "auction day" when a Note or Bond auction (incl. TIPS) closes at 01:00 PM ET.
 Outputs:
   data/analysis/auction_days.parquet  date, n_coupon_1pm, terms_1pm, n_bill_1pm
   data/meta/controls.parquet          conflict_note filled with "auction_1pm:<terms>" (original kept as

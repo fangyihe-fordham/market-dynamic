@@ -1,10 +1,10 @@
-"""Event-time figures (PLAN 3.5 / 5.2).
+"""Event-time figures.
 
     python -m p116.plots --config config.yaml --event 2026-09-16      # pilot: one event
     python -m p116.plots --config config.yaml --full                  # all events, bootstrap CI
 
 Per role: depth_L1_tw, spread_ticks_tw, cancel_add_ratio (+ derived ratio excluding
-fill-related cancels, Open issue #9) by min_rel (-90..89).
+fill-related cancels) by min_rel (-90..89).
 Event day vs mean of control days. Colours: categorical slots 1/2 of the default
 validated palette (event = blue, controls = orange); grey reference lines at
 t0 (14:00) and the press conference (14:30).
@@ -25,7 +25,7 @@ SURFACE, INK, MUTED, GRID = "#fcfcfb", "#1f1f1e", "#6b6a65", "#e4e3df"
 VARS = [("mbp_minute", "depth_L1_tw", "L1 depth (contracts, time-weighted)"),
         ("mbp_minute", "spread_ticks_tw", "Spread (ticks, time-weighted)"),
         ("mbo_minute", "cancel_add_ratio", "Cancel / add ratio"),
-        # derived (PLAN Open issue #9): drop CME's fill-triggered Cancel records
+        # derived: drop CME's fill-triggered Cancel records
         ("mbo_minute", "cancel_add_ratio_exfill", "Cancel / add, excl. fill-related")]
 
 
@@ -111,7 +111,7 @@ def plot(cfg, events: list[str] | None, outdir, title_suffix):
                 ax.fill_between(x, lo, hi, color=CTRL_C, alpha=0.15, linewidth=0)
             ax.plot(x, c_mean, color=CTRL_C, linewidth=2, label="Control days (mean)")
             ax.plot(x, e_mean, color=EVENT_C, linewidth=2, label="Event day")
-            if var.startswith("depth") and log_depth(df[var]):  # e.g. ZQ0 after the decision (Open issue #22)
+            if var.startswith("depth") and log_depth(df[var]):  # e.g. ZQ0 after the decision
                 ax.set_yscale("log")
                 label += " — log scale"
             ax.set_ylabel(label, color=INK, fontsize=9)

@@ -2,13 +2,13 @@
 
     python -m p116.jobs --config config.yaml [--rule spec|market|market_any] [--dry-run]
 
---rule (trading-day condition 1 in §4.4; PLAN Open issue #17):
+--rule (trading-day condition 1 in §4.4):
   spec        role has an ohlcv-1h bar in every hour 12-16 ET (specs §4.3, default)
   market      ES and ZN both satisfy the spec rule that day (market-wide calendar);
               no per-role liquidity requirement
   market_any  market rule AND the role has >= 1 hourly bar in 12-16 ET
-  default: config controls.trading_day_rule (Gate 2: market)
-Condition 2 per role (config controls.control_symbol_mode; Open issues #15/#16):
+  default: config controls.trading_day_rule (market)
+Condition 2 per role (config controls.control_symbol_mode):
   same_symbol      control day's mapping == pinned_raw_symbol (specs §4.4, default)
   roll_free        no symbol condition; the control day downloads that day's mapping (ES/NQ)
   pinned_contract  the pinned contract is listed that day; download it (SR3)
@@ -125,7 +125,7 @@ def main() -> None:
         write_parquet(pins, meta(cfg, "pins.parquet"))
         write_parquet(jobs, meta(cfg, "jobs.parquet"))
 
-    # ---- summary (PLAN 2.6)
+    # ---- summary
     n_ev = ev["in_sample"].sum()
     short = pins[pins["n_controls"] < k]
     units = jobs[["date", "schema"]].drop_duplicates()

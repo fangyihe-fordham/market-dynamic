@@ -5,7 +5,7 @@
 Resolves year by year (keeps each request small), expands to daily rows, merges the
 raw_symbol and instrument_id mappings by (role, date), then compresses back to
 intervals. Roles listed in config `sr3_roles` are not taken from SR3.c.N but built
-from the quarterly contract calendar (see resolve_sr3; PLAN Open issue #16), plus one
+from the quarterly contract calendar (see resolve_sr3), plus one
 auxiliary row-set `SR3_aux<n>` (the (n+1)-th contract, used only to look up a pinned
 contract's instrument_id on control days). Output data/meta/symbol_map.parquet: role, cont_symbol, d0, d1 (exclusive),
 raw_symbol, instrument_id.
@@ -70,7 +70,7 @@ def third_wed(y: int, m: int) -> dt.date:
 
 def sr3_quarterly_targets(start: dt.date, end: dt.date, n: int) -> pd.DataFrame:
     """Daily (date, idx, raw_symbol) for the first n quarterly SR3 contracts whose
-    reference quarter starts on or after that date (specs §4.1b, Open issue #16).
+    reference quarter starts on or after that date (specs §4.1b).
 
     SR3 contract month M (Mar/Jun/Sep/Dec): reference quarter = [3rd Wed of M-3,
     3rd Wed of M). "Starts on or after d" keeps the IMM-Wednesday contract on an

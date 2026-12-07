@@ -1,4 +1,4 @@
-"""ANALYSIS_PLAN Phase 2: monetary-policy surprise and post-announcement returns.
+"""Monetary-policy surprise and post-announcement returns.
 
     python -m p116a.surprise --config analysis.yaml [--refresh] [--force]
 
@@ -9,7 +9,7 @@
     robustness: mp1_k3 (Kuttner's original "last 3 days" threshold), windows [-6, +14] and [-16, +24].
 2.2 dsr3_0..3 = same-window rate change of SR3_0..3 (bp); pc1 = first principal component of
     (mp1, dsr3_0..3), standardised, sign so that corr(pc1, mp1) > 0, unit variance.
-Gate B item 4: pc1_post = same 5 series over min_rel -1 -> 19 (from ~13:59:59, no overlap with the
+2.3 pc1_post = same 5 series over min_rel -1 -> 19 (from ~13:59:59, no overlap with the
     RQ2(a) OFI window [13:40, 14:00)); sign aligned with mp1. RQ2(a) main = pc1_post, robust = pc1, mp1.
     surprise_pc1_overlap: corr(pc1, pc1_post), share of the [13:50, 14:00) SR3_1 move in pc1.
 2.3 decision_bp = change of the FOMC target upper bound (FRED DFEDTARU, public CSV, cached in

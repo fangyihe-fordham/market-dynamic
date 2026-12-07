@@ -1,4 +1,4 @@
-"""ANALYSIS_PLAN 1.2: abnormal values, event day vs mean of its control days.
+"""Abnormal values, event day vs mean of its control days.
 
     python -m p116a.abnormal --config analysis.yaml [--force]
 
@@ -7,8 +7,8 @@ For each (event, role, minute|second) and variable v:
   abnl_<v> = log(v_event) - log(mean_k v_control_k)  (log difference; only for positive variables)
 Control mean skips missing control values. `k_used` = number of control days of the (event, role).
 Rules: k_used < 3 -> all abnormal NaN (ZQ0/ZQ1 only); ZQ0/ZQ1 depth: abn_ is the log difference too
-(§0.2 rule 3); treasuries: min_rel in [-65, -55] -> all abnormal NaN (#23).
-Two control sets (Gate A, #40), stacked with `ctrl_set`:
+(panel rule 3); treasuries: min_rel in [-65, -55] -> all abnormal NaN.
+Two control sets, stacked with `ctrl_set`:
   incl  all control days; treasury [-65, -55] rule as above; K >= sample.min_controls
   excl  only control days without a 13:00 Note/Bond auction (auction_1pm == 0); no treasury
         auction-window rule; K >= sample.min_controls_excl (k_used = non-auction control days)
@@ -78,8 +78,8 @@ def abnormal(p: pd.DataFrame, vars, key: str, min_controls: int, log_vars, zq_ro
 
 def abnormal_sets(p: pd.DataFrame, vars, key: str, min_controls: dict, log_vars, zq_roles=(), depth_vars=(),
                   treasury_roles=(), auction_win=None) -> pd.DataFrame:
-    """Gate A (#40): two control sets, stacked with `ctrl_set`.
-    incl: all control days, §0.2 rule 5 as written (treasury [-65, -55] -> NaN).
+    """Two control sets, stacked with `ctrl_set`.
+    incl: all control days, panel rule 5 as written (treasury [-65, -55] -> NaN).
     excl: only control days with auction_1pm == 0; no treasury auction-window rule; k_used counts
           non-auction control days."""
     inc = abnormal(p, vars, key, min_controls["incl"], log_vars, zq_roles, depth_vars, treasury_roles, auction_win)

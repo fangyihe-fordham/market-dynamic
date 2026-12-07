@@ -1,4 +1,4 @@
-"""ANALYSIS_PLAN 1.1: long panels with every §0.2 rule applied.
+"""Long panels with every panel rule applied.
 
     python -m p116a.panel --config analysis.yaml [--force]
 
@@ -7,14 +7,14 @@ Outputs (data/analysis/):
   panel_second.parquet  keys event_id, role, day_type, control_rank, sec_rel
   sample column: main (34 events 2022-07-27 .. 2026-09-16) / appendix (2017-06-14).
 
-Rules (§0.2):
+Rules:
   1 `<depth>_bn` = depth / mean(depth over min_rel [-60, -31]) of the same (day, role); seconds use the
     minute baseline of the same (day, role).
   2 `car_x` = (n_cancel - n_cancel_fillrel) / n_add; car_x, cancel_add_ratio(_qty), fleeting_share_* NaN
     when n_add < 20.
   3 `ln_<depth>` = log depth (NaN for depth <= 0); used for ZQ0/ZQ1 everywhere.
   4 `*_eom` / `mid_eos` forward-filled within (day, role); `ffilled` = 1 where any was filled.
-  5 treasuries: depth columns NaN for min_rel > 50 (#27). The 13:00 auction window is applied in
+  5 treasuries: depth columns NaN for min_rel > 50. The 13:00 auction window is applied in
     `abnormal` (only abnormal values are blanked, levels kept).
   6 `spread_x_tw` = max(spread_ticks_tw - 1, 0).
   7 `nt_flag` = sec_nontrading > 0 (minute) / nontrading_flag (second).

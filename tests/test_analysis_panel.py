@@ -1,4 +1,4 @@
-"""ANALYSIS_PLAN §0.2 rules, one test each, on synthetic data (Phase 1.1 / 1.2)."""
+"""Panel rules, one test each, on synthetic data (panel / abnormal)."""
 import numpy as np
 import pandas as pd
 import pytest
@@ -157,7 +157,7 @@ def test_abnormal_control_mean_skips_missing_control_values():
     assert out.abn_spread_ticks_tw.iloc[0] == pytest.approx(0.0)  # 2 - mean(1, 3)
 
 
-# ---- Gate A (#40): incl / excl control sets ------------------------------------------------------
+# ---- incl / excl control sets -----------------------------------------------------------------
 def with_auction(p, flags):
     """flags: auction_1pm per control_rank 1..K (event day is never an auction day)."""
     p = p.copy()

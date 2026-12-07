@@ -1,9 +1,9 @@
-"""ANALYSIS_PLAN 1.3 (sample table), 1.4 (QA tables), 1.6 (spread distribution).
+"""Sample table, QA tables and spread distribution.
 
     python -m p116a.qa --config analysis.yaml [--force]
 
 Tables -> reports/tables/ (csv + md):
-  sample                 one row per event (34 main + 2017 appendix); mp1 filled in Phase 2
+  sample                 one row per event (34 main + 2017 appendix); mp1 filled by p116a.surprise
   qa_missing             missing share per table x column x role (main sample)
   qa_side_none           vol_side_none / total volume per role, event vs control
   qa_n_controls          (event, role) with fewer than 5 control days
@@ -48,7 +48,7 @@ def sample_table(cfg, panel: pd.DataFrame) -> pd.DataFrame:
         r = {"event_id": e.event_id, "date": e.date, "sample": e["sample"], "has_sep": bool(e.has_sep),
              "presser": bool(e.has_presser), "controls_ZN": ";".join(ref),
              "n_controls_ZQ0": int((ctl.role == "ZQ0").sum()), "n_controls_ZQ1": int((ctl.role == "ZQ1").sum()),
-             # excl control set (#40, Gate A K>=2): non-auction control days; non-ZQ roles share ZN's dates
+             # excl control set (K>=2): non-auction control days; non-ZQ roles share ZN's dates
              "k_excl_nonZQ": int(((ctl.role == "ZN") & (ctl.auction_1pm == 0)).sum()),
              "k_excl_ZQ0": int(((ctl.role == "ZQ0") & (ctl.auction_1pm == 0)).sum()),
              "nontrading_event_day": ";".join(sorted(nt.role.unique())) if len(nt) else "",
@@ -61,7 +61,7 @@ def sample_table(cfg, panel: pd.DataFrame) -> pd.DataFrame:
     st["in_excl_nonZQ"] = st.k_excl_nonZQ >= k
     st["in_excl_ZQ"] = st.k_excl_ZQ0 >= k
     f = cfg["_out_dir"] / "surprise.parquet"
-    if f.exists():  # Phase 2.4 backfill
+    if f.exists():  # surprise backfill
         su = pd.read_parquet(f)[["event_id", "decision_bp", "mp1", "pc1", "pc1_post"]]
         st = st.drop(columns="mp1").merge(su, on="event_id", how="left")
         lead = ["event_id", "date", "sample", "has_sep", "presser", "decision_bp", "mp1", "pc1", "pc1_post", "cycle",
@@ -111,7 +111,7 @@ def main() -> None:
         k = k.reindex(full, fill_value=0).rename("n_controls").reset_index()
         write_table(cfg, k[k.n_controls < 5], "qa_n_controls")
 
-        # Gate A (#40): non-auction control days per (event, role), for the excl K threshold
+        # non-auction control days per (event, role), for the excl K threshold
         ctl_days = main_p[main_p.day_type == "control"].drop_duplicates(["event_id", "role", "control_rank"])
         kx = ctl_days[ctl_days.auction_1pm == 0].groupby(["event_id", "role"]).size()
         kx = kx.reindex(full, fill_value=0).rename("k_excl").reset_index()

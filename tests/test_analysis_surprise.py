@@ -1,4 +1,4 @@
-"""ANALYSIS_PLAN Phase 2: surprise construction on synthetic data."""
+"""Surprise construction on synthetic data."""
 import numpy as np
 import pandas as pd
 import pytest
@@ -53,7 +53,7 @@ def test_pc1_sign_follows_mp1_and_unit_variance():
     assert (load > 0).all()
 
 
-# ---- Gate B item 4: pc1_post (no overlap with the OFI window) -------------------------------------
+# ---- pc1_post (no overlap with the OFI window) -------------------------------------
 def test_post_window_starts_at_minute_minus_one():
     assert su.WINDOWS["_post"] == (-1, 19)
     assert su.WINDOWS[""] == (-11, 19)

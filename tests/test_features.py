@@ -222,7 +222,7 @@ def test_nontrading_state_at_window_start():
 
 
 def test_sr3_quarterly_targets():
-    """Gate 2 / Open issue #16: first 4 quarterly SR3 whose reference quarter starts on/after d."""
+    """First 4 quarterly SR3 whose reference quarter starts on/after d."""
     import datetime as dt
     from p116.symbols import sr3_quarterly_targets, third_wed
     assert third_wed(2024, 9) == dt.date(2024, 9, 18)

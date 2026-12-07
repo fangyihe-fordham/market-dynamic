@@ -202,7 +202,7 @@ pres.addSection({ title: "Setup" });
     s.addText(b, { x: x + 0.2, y: 3.2, w: cw - 0.4, h: 1.35, fontSize: 14, color: C.text1, valign: "top", margin: 0, isTextBox: true });
     if (i < 4) s.addShape(pres.shapes.RIGHT_ARROW, { x: x + cw + 0.06, y: 3.12, w: gap - 0.12, h: 0.3, fill: { color: C.accent5 }, line: { type: "none" }, objectName: "Flow arrow" });
   });
-  // numbers: PLAN.md Open issue #35 (1,073 units, ~112 GB), README.md (features 142 MB), specs.md §1 (scratch cap 20 GB)
+  // numbers: 1,073 download units (~112 GB), features 142 MB, scratch cap 20 GB
   const stats = [["1,073", "downloads", "one day × one data type, Jul 2022 – Sep 2026"], ["112 GB → 142 MB", "raw data → feature tables", "about 800× smaller; only the tables are kept"], ["≤ 20 GB", "disk used at any time", "raw files deleted right after processing"]];
   stats.forEach(([big, lab, sub], i) => {
     const x = 0.6 + i * 4.1;

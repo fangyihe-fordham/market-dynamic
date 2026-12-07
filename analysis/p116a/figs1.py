@@ -1,4 +1,4 @@
-"""ANALYSIS_PLAN 1.5 (latency), 1.7 (intraday seasonality on control days), 1.9 (v1.1 pilot preview).
+"""Latency, intraday seasonality on control days, and the v1.1 pilot preview.
 
     python -m p116a.figs1 --config analysis.yaml [--force]
 
@@ -169,7 +169,7 @@ def v11_preview(cfg, outs: dict) -> None:
             for col, lab, c in series:
                 ax.plot(r[k], r[col], color=c, linewidth=1.6 if k == "min_rel" else 1.0, label=lab)
             if log_es and role == "ES":
-                ax.set_yscale("log")  # #32: ES/NQ cancel_int in logs
+                ax.set_yscale("log")  # ES/NQ cancel_int in logs
             ax.set_title(f"{role}{' (log scale)' if log_es and role == 'ES' else ''}", color=INK, fontsize=9, loc="left")
             ax.set_xlabel(f"{'Minutes' if k == 'min_rel' else 'Seconds'} relative to 14:00 ET", color=INK, fontsize=8)
             if len(series) > 1:

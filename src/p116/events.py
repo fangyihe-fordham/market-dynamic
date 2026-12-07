@@ -8,7 +8,7 @@ Fed calendar: fetched from federalreserve.gov (current page + historical pages f
 years not on it), cached to data/meta/fed_calendar.csv; if fetching fails the cache
 is used.
 
-Deviation (PLAN.md Open issues): the teammate file (Fed-Scraper meeting_dates.csv)
+Deviation: the teammate file (Fed-Scraper meeting_dates.csv)
 ends 2023-07-26 and has no `unscheduled` column. Statement dates on the Fed
 calendar but missing from the teammate file are added (source='fed'); teammate
 dates that are not scheduled Fed meetings get unscheduled=True.
