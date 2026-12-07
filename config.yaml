@@ -1,0 +1,56 @@
+dataset: GLBX.MDP3
+tz: America/New_York
+sample:
+  start: 2017-05-22          # MDP 3.0 / MBO 从 2017-05-21 起
+  end: 2026-09-16            # 最后一个已发生的例会；可加 2026-10-28
+event_clock: "14:00:00"      # statement
+presser_clock: "14:30:00"
+window_min: [-90, 90]        # 相对 t0，下载与分钟表
+second_window_s: [-300, 300] # 秒级表
+controls:
+  k: 5
+  max_lookback_bdays: 30
+  trading_day_rule: market   # Gate 2 决定（Open issue #17）：ES 与 ZN 都满 12–16 ET 才算交易日；spec | market | market_any
+  control_symbol_mode:       # Gate 2 决定（#15、#16）；未列出的 role 用 same_symbol（specs §4.4 条件 2）
+    ES: roll_free            # 控制日用当天 .v.0 合约（可与事件日不同）
+    NQ: roll_free
+    SR3_0: pinned_contract   # 控制日下载事件日 pin 的同一合约，不要求它在当天仍是同一序号
+    SR3_1: pinned_contract
+    SR3_2: pinned_contract
+    SR3_3: pinned_contract
+  approx_exclusions:         # 没有精确排除日文件时使用的近似规则（见 specs 4.3）
+    minutes_offset_days: 21
+    beige_book_offset_days: -14
+roles:                       # role → continuous symbol；pin 规则见 specs 4.2
+  ZQ0:  ZQ.c.0
+  ZQ1:  ZQ.c.1
+  SR3_0: SR3.c.0
+  SR3_1: SR3.c.1
+  SR3_2: SR3.c.2
+  SR3_3: SR3.c.3
+  ZT:   ZT.v.0
+  ZF:   ZF.v.0
+  ZN:   ZN.v.0
+  ZB:   ZB.v.0
+  ES:   ES.v.0
+  NQ:   NQ.v.0
+sr3_roles:                   # Gate 2 决定（#16）：不用 SR3.c.N，改为参考期起始日 ≥ 当天的前 4 个季月合约
+  rule: quarterly_ref_not_started
+  roles: [SR3_0, SR3_1, SR3_2, SR3_3]   # roles 里的 SR3.c.N 只给 calendar 取 ohlcv（诊断用）
+optional_roles:              # 核心跑通、用户确认后再加
+  E6:   6E.v.0
+  GC:   GC.v.0
+mbo_roles: all               # pilot 后可能改为 [ZQ0, SR3_1, ZT, ZN, ES, NQ]
+schemas_window: [mbp-10, trades, mbo]
+schemas_fullday: [status, definition]
+features:
+  fleeting_thresholds_s: [1.0, 0.2, 0.1]
+  mbo_chunk_rows: 2000000
+  depth_levels: [1, 5, 10]
+pilot:
+  event_dates: [2026-09-16]
+storage:
+  scratch_dir: data/scratch
+  scratch_cap_gb: 20
+  archive_dir: null          # 老 HDD 路径，用户填；null 表示不归档
+  keep_raw_dates: [2026-09-16]

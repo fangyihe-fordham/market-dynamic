@@ -1,0 +1,62 @@
+# ANALYSIS_PLAN.md §0 — fixed choices. Changing a value here re-runs the affected modules.
+project_root: .
+features_dir: data/features
+meta_dir: data/meta
+out_dir: data/analysis
+fig_dir: reports/figures/analysis
+table_dir: reports/tables
+
+sample:
+  main_first: "2022-07-27"
+  main_last: "2026-09-16"
+  appendix_events: [FOMC_20170614]
+  exclude_events: [FOMC_20220615, FOMC_20170726]
+  min_controls: 3                 # incl set: K<3 (event, role) -> no abnormal (ZQ0/ZQ1 only in practice)
+  min_controls_excl: 2            # excl set (non-auction controls only): K>=2, Gate A decision 2026-11-17 (#40);
+                                  # rows keep k_used so any threshold can be applied downstream
+
+roles: [ZQ0, ZQ1, SR3_0, SR3_1, SR3_2, SR3_3, ZT, ZF, ZN, ZB, ES, NQ]
+groups:
+  front_rates: [ZQ0, ZQ1, SR3_0, SR3_1, SR3_2, SR3_3]
+  treasuries: [ZT, ZF, ZN, ZB]
+  equity: [ES, NQ]
+representatives: [SR3_1, ZN, ES]
+zq_roles: [ZQ0, ZQ1]
+
+windows:
+  minute: [-90, 89]
+  minute_plot: [-60, 60]
+  second: [-300, 299]
+  second_plot: [-60, 60]
+  baseline: [-60, -31]
+  treasury_depth_max: 50          # #27 settlement build-up
+  treasury_auction: [-65, -55]    # #23 13:00 ET auction results
+
+rules:
+  min_n_add: 20                   # #22 denominator threshold for ratio variables
+
+cycles:                           # Gate B (2026-11-17, #45): 4 groups by actual decisions (FRED DFEDTARU)
+  hike: ["2022-07-01", "2023-07-31"]   # 9 events, last hike 2023-07-26
+  hold: ["2023-08-01", "2024-08-31"]   # 8 events
+  cut: ["2024-09-01", "2025-12-31"]    # 11 events
+  y2026: ["2026-01-01", "2099-12-31"]  # 6 events: 5 holds + hike 2026-09-16
+
+surprise:                         # Gate B (#44, new item 4)
+  main_rq2a: pc1_post             # RQ2(a): window min_rel -1 -> 19, no overlap with the OFI window
+  robust_rq2a: [pc1, mp1]
+  grouping: pc1                   # |surprise| median split
+
+rq1:                              # ANALYSIS_PLAN 0.3 pre-specified tests
+  withdraw: [-10, -1]             # vs windows.baseline, baseline-normalised L1 depth
+  early: [-30, -11]               # level (not normalised) L1 depth
+  trough: [-10, 5]                # where the pre-statement trough is searched (recovery half-life)
+  band_run: 3                     # consecutive minutes inside the 95% band = recovered
+  sec_withdraw: [-10, -1]         # seconds, Lv-Li-Zhou local test
+  sec_base: [-20, -11]
+  presser: [28, 32]
+  presser_ref: [20, 27]
+  lambda_per: 100                 # Kyle lambda in ticks per 100 contracts of net buying
+
+bootstrap:
+  n: 2000
+  seed: 116
